@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --bg-app: 15 23 42;
+    /* slate-950 */
+    --bg-panel: 30 41 59;
+    /* slate-800 */
+
+    /* Accents */
+    --accent-primary: 14 165 233;
+    /* sky-500 */
+    --accent-success: 16 185 129;
+    /* emerald-500 */
+    --accent-warning: 245 158 11;
+    /* amber-500 */
+    --accent-danger: 239 68 68;
+    /* red-500 */
+
+    /* Glass */
+    --glass-border: 255 255 255;
+  }
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 min-h-screen selection:bg-sky-500/30;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  .glass-card {
+    @apply bg-slate-800/40 backdrop-blur-md border border-white/5 hover:bg-slate-800/60 transition-colors duration-300;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-slate-400 hover:bg-white/5 hover:text-slate-100;
+  }
+
+  .nav-item.active {
+    @apply bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_15px_rgba(14, 165, 233, 0.15)];
+  }
+}
+
+/* Animations */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(14, 165, 233, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
