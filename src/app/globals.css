@@ -19,9 +19,6 @@
     /* amber-500 */
     --accent-danger: 239 68 68;
     /* red-500 */
-
-    /* Glass */
-    --glass-border: 255 255 255;
   }
 }
 
@@ -43,7 +40,7 @@ body {
   }
 
   .nav-item.active {
-    @apply bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-[0_0_15px_rgba(14, 165, 233, 0.15)];
+    @apply bg-sky-500/10 text-sky-400 border border-sky-500/20 shadow-glow;
   }
 }
 
